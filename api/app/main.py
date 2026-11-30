@@ -11,6 +11,7 @@ from app.repository import PostgresRepository
 
 Sector = Literal['logistics', 'retail', 'services']
 Status = Literal['pending', 'in_progress', 'completed', 'cancelled']
+MAX_OFFSET = 2**63 - 1
 
 def create_app(repository=None):
     access = IntegrationAccess(os.environ)
@@ -51,7 +52,7 @@ def create_app(repository=None):
 
     @app.get('/v1/operations')
     def operations(sector: Optional[Sector] = None, status: Optional[Status] = None,
-                   offset: int = Query(0, ge=0), limit: int = Query(100, ge=1, le=1000), org: UUID = Depends(require('read'))):
+                   offset: int = Query(0, ge=0, le=MAX_OFFSET), limit: int = Query(100, ge=1, le=1000), org: UUID = Depends(require('read'))):
         return repo.rows(org, sector, status, offset, limit)
 
     @app.get('/v1/metrics')
