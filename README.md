@@ -6,6 +6,8 @@ MVP de análisis descriptivo de operaciones. Importa eventos, calcula indicadore
 
 **Estado:** demo autónoma con localStorage y API separada. La interfaz todavía no consume la API. No incluye analítica predictiva.
 
+La propuesta de [ensayo de copia y restauración](docs/backup-restore.md) verifica datos y aislamiento en bases desechables de CI. La recuperación operativa y los objetivos RPO/RTO siguen pendientes.
+
 [Demo web](https://idrovodario16.github.io/nexusinsight-analytics/)
 
 ## Qué puedes probar
