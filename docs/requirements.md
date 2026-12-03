@@ -36,7 +36,7 @@ Revisión: 2026-11-25. Las fases 1/2 están incorporadas en main ([PR #1](https:
 | P1 | Módulos configurables | Pendiente | Configuración persistente por empresa; módulos deshabilitados bloqueados también en API y probados por rol |
 | P1 | Configuración multisectorial | Tres sectores fijos de ejemplo | Plantillas versionadas por empresa, validación en API y migración probada sin duplicar lógica de negocio |
 | P1 | Sincronización de eventos comerciales | Ingestión de operaciones y relay externo; cobertura comercial parcial | Prueba Core → Insight de venta, cobro y cancelación con reintentos, duplicados y revisiones fuera de orden, manteniendo inicio independiente |
-| P1 | Copias de seguridad | Recuperación sin validar | Procedimiento documentado restaura cada base en un entorno aislado y verifica integridad, RPO y RTO medidos |
+| P1 | Copias de seguridad | Ensayo sintético Insight propuesto el 2026-12-03; recuperación operativa pendiente | CI restaura copia lógica con igualdad de inbox/hechos/ledger, revisión mayor, reintentos y RLS verificados; incorporación revisada. Para completar recuperación operativa: almacenamiento/retención, servidor independiente, volumen representativo y RPO/RTO medidos; Core requiere ensayo propio. [Procedimiento y límites](backup-restore.md) |
 | P1 | Monitoreo del relay y servicios | Salud y disponibilidad de base incorporadas; alertas y métricas pendientes | Pruebas verifican métricas de lag, fallos, reintentos, alertas y cola de errores |
 | P1 | Importación CSV analítica | Pendiente | Mapeo de columnas, validación y reporte de errores probados |
 | P2 | Análisis temporal y anomalías | Pendiente | Métricas explicables verificadas contra datasets conocidos |
