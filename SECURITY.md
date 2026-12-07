@@ -10,4 +10,6 @@ Reporta un problema de forma privada al propietario mediante los medios de conta
 
 ## Aislamiento de base de datos
 
+La [política de caché v1](docs/api-cache-policy.md) añade `Cache-Control: no-store` a éxitos y errores controlados. No invalida copias previas ni cambia localStorage; la autorización sigue comprobándose en la API.
+
 Consulta [fase 2](docs/phase2-database-isolation.md). Usa un LOGIN dedicado, permisos mínimos y REQUIRE_DATABASE_ISOLATION=1; SUPERUSER/BYPASSRLS omiten las políticas. La API sigue siendo responsable de autorizar el contexto de empresa.
