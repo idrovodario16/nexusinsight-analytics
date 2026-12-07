@@ -1,5 +1,11 @@
 # Cambios
 
+## 2026-11-30 · Rango de paginación de PostgreSQL
+
+- La consulta de operaciones rechaza con HTTP 422 los offsets mayores que el entero de 64 bits de PostgreSQL, antes de llamar al repositorio. Se conservan los offsets válidos y los valores por defecto de paginación.
+- Dos regresiones fallaron antes de corregir. Pruebas de límites, precisión, restricciones existentes, OpenAPI y lectura del máximo con PostgreSQL restringido.
+- README, contrato HTTP y hoja de ruta actualizados. No cambia el contrato compartido de eventos, la persistencia ni las dependencias; la interfaz conectada al backend sigue pendiente.
+
 ## 2026-11-25 · Booleanos en la versión de eventos
 
 - La API rechaza `schema_version: true` con HTTP 422 en vez de convertirlo implícitamente en la versión `1`. Se valida el lote completo antes de llamar a la ingesta.

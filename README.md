@@ -144,6 +144,8 @@ Ambos incluyen `contracts/`, `examples/`, `docs/`, Dockerfiles y CI. Se empieza 
 
 ## Pruebas y CI
 
+La consulta `GET /v1/operations` acepta `offset` entre 0 y `9223372036854775807`, el máximo del entero de 64 bits de PostgreSQL. Un valor superior devuelve HTTP 422 antes de consultar el repositorio. Conserva `offset=0` y `limit=100` por defecto; `limit` admite de 1 a 1000. El máximo permitido devuelve una página vacía cuando no hay filas en esa posición. Los permisos y filtros por empresa siguen aplicándose.
+
 ```bash
 npm ci
 npm test

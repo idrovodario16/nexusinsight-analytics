@@ -18,11 +18,12 @@ Validación de entradas; secretos fuera del frontend; queries parametrizadas; l�
 
 ## Hoja de ruta verificable
 
-Revisión: 2026-11-25. Las fases 1/2 están incorporadas en main ([PR #1](https://github.com/idrovodario16/nexusinsight-analytics/pull/1) y [PR #2](https://github.com/idrovodario16/nexusinsight-analytics/pull/2)), con CI aprobada. Las filas parciales no anuncian sus criterios pendientes como terminados. Una prueba omitida no satisface el criterio correspondiente.
+Revisión: 2026-11-30. Las fases 1/2 están incorporadas en main ([PR #1](https://github.com/idrovodario16/nexusinsight-analytics/pull/1) y [PR #2](https://github.com/idrovodario16/nexusinsight-analytics/pull/2)), con CI aprobada. Las filas parciales no anuncian sus criterios pendientes como terminados. Una prueba omitida no satisface el criterio correspondiente.
 
 | Prioridad | Historia | Estado observado | Terminado cuando… |
 | --- | --- | --- | --- |
-| P0 | Tipo de versión de eventos | Corrección propuesta en esta rama | Booleanos, texto, null y otras versiones devuelven 422 sin llamar a la ingesta del lote; los números 1 y 1.0 siguen aceptados; regresiones HTTP, CI aprobada e incorporación revisada |
+| P0 | Rango de paginación API | Corrección propuesta en esta rama | Offset mayor que 9223372036854775807 devuelve 422 sin consultar; 0/1/máximo y límites previos mantienen compatibilidad; OpenAPI coincide, lectura del máximo con PostgreSQL restringido y CI aprobados; incorporación revisada |
+| P0 | Tipo de versión de eventos | Incorporado en Insight PR #7; CI aprobada | Booleanos, texto, null y otras versiones devuelven 422 sin llamar a la ingesta del lote; los números 1 y 1.0 siguen aceptados; regresiones HTTP, CI aprobada e incorporación revisada |
 | P1 | Disponibilidad de PostgreSQL | Incorporado en Insight PR #6; CI aprobada | Pruebas verifican 200/503, ausencia de detalles sensibles, no-cache, recuperación y liberación de conexiones; CI comprueba SELECT 1 con rol restringido |
 | P0 | Fechas con zona horaria en demos | Insight PR #5 y Core PR #6 incorporados; CI aprobada | UTC y offsets positivos/negativos se importan en los tres campos sin cambiar el texto; exportar/reimportar conserva revisión y unicidad; fechas sin zona o inválidas se rechazan sin modificar el estado; pruebas y build aprobados |
 | P0 | Fechas del contrato v1 | Incorporado en PR #4; CI aprobada | Los tres campos temporales rechazan enteros, decimales y texto numérico con 422 sin invocar ingesta; ISO con zona horaria y lectura datetime de PostgreSQL conservan compatibilidad; CI con PostgreSQL aprobada |
