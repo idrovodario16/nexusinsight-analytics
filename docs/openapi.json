@@ -3,7 +3,7 @@
   "info": {
     "title": "NexusInsight API",
     "version": "0.1.0",
-    "description": "Servicio local. Una organización por instancia. El frontend público funciona en modo demo autónomo."
+    "description": "Servicio local. Una organización por instancia. El frontend público funciona en modo demo autónomo. Las respuestas exitosas y los errores controlados de /v1 incluyen Cache-Control: no-store."
   },
   "servers": [
     {

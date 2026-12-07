@@ -41,5 +41,6 @@ Revisión: 2026-11-25. Las fases 1/2 están incorporadas en main ([PR #1](https:
 | P1 | Importación CSV analítica | Pendiente | Mapeo de columnas, validación y reporte de errores probados |
 | P2 | Análisis temporal y anomalías | Pendiente | Métricas explicables verificadas contra datasets conocidos |
 | P2 | Extracción de microservicios | Pendiente de necesidad demostrada | Decisión soportada por carga o autonomía de equipos |
+| P0 | Caché de integración por empresa | Corrección propuesta el 2026-12-07 | Éxitos y errores controlados v1 incluyen no-store; lecturas sucesivas, denegaciones, validación y rutas inexistentes probadas; health/ready conservan su política; CI aprobada e incorporación revisada. [Alcance](api-cache-policy.md) |
 
 El sistema no está completo: siguen pendientes requisitos funcionales y validaciones de seguridad, recuperación, carga y accesibilidad integral.

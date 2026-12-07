@@ -1,7 +1,7 @@
 import os
 from typing import List, Literal, Optional
 from uuid import UUID
-from fastapi import Depends, FastAPI, Header, HTTPException, Query
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
@@ -15,9 +15,17 @@ Status = Literal['pending', 'in_progress', 'completed', 'cancelled']
 def create_app(repository=None):
     access = IntegrationAccess(os.environ)
     repo = repository or PostgresRepository(os.environ['DATABASE_URL'])
-    app = FastAPI(title='NexusInsight API', version='0.1.0')
+    app = FastAPI(title='NexusInsight API', version='0.1.0', description=
+                  'Successful responses and handled errors under /v1 use Cache-Control: no-store.')
     app.add_middleware(CORSMiddleware, allow_origins=[os.environ.get('WEB_ORIGIN', 'http://localhost:5174')],
                        allow_methods=['GET', 'POST'], allow_headers=['Authorization', 'X-Organization-ID', 'Content-Type'])
+
+    @app.middleware('http')
+    async def prevent_integration_cache(request: Request, call_next):
+        response = await call_next(request)
+        if request.url.path == '/v1' or request.url.path.startswith('/v1/'):
+            response.headers['Cache-Control'] = 'no-store'
+        return response
 
     def require(permission):
         def authorize(authorization: str = Header(default=''), x_organization_id: str = Header(default='')):
