@@ -6,6 +6,8 @@ MVP de análisis descriptivo de operaciones. Importa eventos, calcula indicadore
 
 **Estado:** demo autónoma con localStorage y API separada. La interfaz todavía no consume la API. No incluye analítica predictiva.
 
+En la API, reutilizar una identidad de evento con otro contenido devuelve HTTP 409 y revierte el lote; los reenvíos equivalentes conservan su deduplicación. Ver [identidad de reintentos y criterios](docs/event-identity.md).
+
 La propuesta de [ensayo de copia y restauración](docs/backup-restore.md) verifica datos y aislamiento en bases desechables de CI. La recuperación operativa y los objetivos RPO/RTO siguen pendientes.
 
 [Demo web](https://idrovodario16.github.io/nexusinsight-analytics/)
