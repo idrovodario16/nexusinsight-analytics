@@ -410,7 +410,7 @@
             "description": "Revision/transition conflict"
           },
           "422": {
-            "description": "Schema validation failed"
+            "description": "Schema validation failed or event exceeds current numeric storage range; entire batch rejected"
           }
         }
       }

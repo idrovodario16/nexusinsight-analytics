@@ -4,7 +4,7 @@ from uuid import UUID
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.exc import DataError, SQLAlchemyError
 from app.access import IntegrationAccess, AccessDenied
 from app.domain import Event
 from app.repository import PostgresRepository
@@ -17,7 +17,8 @@ def create_app(repository=None):
     access = IntegrationAccess(os.environ)
     repo = repository or PostgresRepository(os.environ['DATABASE_URL'])
     app = FastAPI(title='NexusInsight API', version='0.1.0', description=
-                  'Successful responses and handled errors under /v1 use Cache-Control: no-store.')
+                  'Successful responses and handled errors under /v1 use Cache-Control: no-store. '
+                  'Event ingestion returns 422 for numeric storage overflow.')
     app.add_middleware(CORSMiddleware, allow_origins=[os.environ.get('WEB_ORIGIN', 'http://localhost:5174')],
                        allow_methods=['GET', 'POST'], allow_headers=['Authorization', 'X-Organization-ID', 'Content-Type'])
 
@@ -27,6 +28,13 @@ def create_app(repository=None):
         if request.url.path == '/v1' or request.url.path.startswith('/v1/'):
             response.headers['Cache-Control'] = 'no-store'
         return response
+
+    @app.exception_handler(DataError)
+    async def event_storage_overflow(request: Request, error: DataError):
+        if (request.method == 'POST' and request.url.path == '/v1/events'
+                and getattr(error.orig, 'sqlstate', None) == '22003'):
+            return JSONResponse({'detail': 'Event exceeds supported storage range'}, status_code=422)
+        raise error
 
     def require(permission):
         def authorize(authorization: str = Header(default=''), x_organization_id: str = Header(default='')):

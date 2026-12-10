@@ -22,6 +22,7 @@ Revisión: 2026-11-30. Las fases 1/2 están incorporadas en main ([PR #1](https:
 
 | Prioridad | Historia | Estado observado | Terminado cuando… |
 | --- | --- | --- | --- |
+| P0 | Desbordamiento numérico de ingestión | Corrección propuesta el 2026-12-10; rango de almacenamiento limitado | SQLSTATE 22003 en POST events devuelve 422 genérico/no-store con rollback de todo el lote; máximo actual, revisiones atrasadas, aislamiento y solicitud posterior válida probados con PostgreSQL restringido; otros fallos no se reclasifican; CI aprobada e incorporación revisada. Ampliar el rango requiere otra entrega. [Criterios](event-storage-limits.md) |
 | P0 | Rango de paginación API | Corrección propuesta en esta rama | Offset mayor que 9223372036854775807 devuelve 422 sin consultar; 0/1/máximo y límites previos mantienen compatibilidad; OpenAPI coincide, lectura del máximo con PostgreSQL restringido y CI aprobados; incorporación revisada |
 | P0 | Tipo de versión de eventos | Incorporado en Insight PR #7; CI aprobada | Booleanos, texto, null y otras versiones devuelven 422 sin llamar a la ingesta del lote; los números 1 y 1.0 siguen aceptados; regresiones HTTP, CI aprobada e incorporación revisada |
 | P1 | Disponibilidad de PostgreSQL | Incorporado en Insight PR #6; CI aprobada | Pruebas verifican 200/503, ausencia de detalles sensibles, no-cache, recuperación y liberación de conexiones; CI comprueba SELECT 1 con rol restringido |
