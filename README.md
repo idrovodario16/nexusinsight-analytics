@@ -4,6 +4,8 @@ MVP de análisis descriptivo de operaciones. Importa eventos, calcula indicadore
 
 **Stack:** React y JavaScript en la demo; Python/FastAPI, PostgreSQL y SQL en la API.
 
+La API informa con HTTP 422 los desbordamientos numéricos al persistir eventos y revierte el lote completo. El rango de revisión almacenado sigue limitado; [alcance y criterios](docs/event-storage-limits.md).
+
 **Estado:** demo autónoma con localStorage y API separada. La interfaz todavía no consume la API. No incluye analítica predictiva.
 
 La propuesta de [ensayo de copia y restauración](docs/backup-restore.md) verifica datos y aislamiento en bases desechables de CI. La recuperación operativa y los objetivos RPO/RTO siguen pendientes.
