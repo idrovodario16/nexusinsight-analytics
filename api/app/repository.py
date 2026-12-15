@@ -5,6 +5,10 @@ import os
 from app.database_security import verify_database_isolation
 from app.domain import Event, Operation
 
+class EventIdentityConflict(Exception):
+    pass
+
+
 class PostgresRepository:
     def __init__(self, url):
         self.engine = create_engine(url, pool_pre_ping=True)
@@ -42,6 +46,11 @@ class PostgresRepository:
                     VALUES(:id,:org,CAST(:payload AS jsonb)) ON CONFLICT(organization_id,event_id) DO NOTHING RETURNING event_id'''),
                     {'id': str(event.event_id), 'org': str(event.organization_id), 'payload': payload}).first()
                 if not inserted:
+                    stored = conn.execute(text('''SELECT payload FROM inbox
+                        WHERE organization_id=:org AND event_id=:id'''),
+                        {'org': org, 'id': str(event.event_id)}).scalar_one()
+                    if Event.model_validate(stored) != event:
+                        raise EventIdentityConflict()
                     continue
                 row = event.data
                 values = row.model_dump(mode='json')

@@ -407,7 +407,18 @@
             "description": "Organization rejected"
           },
           "409": {
-            "description": "Revision/transition conflict"
+            "description": "Event identifier reused with different content; entire batch rolled back",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["detail"],
+                  "properties": {
+                    "detail": {"const": "Event identifier already used with different content"}
+                  }
+                }
+              }
+            }
           },
           "422": {
             "description": "Schema validation failed"

@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 from app.access import IntegrationAccess, AccessDenied
 from app.domain import Event
-from app.repository import PostgresRepository
+from app.repository import EventIdentityConflict, PostgresRepository
 
 Sector = Literal['logistics', 'retail', 'services']
 Status = Literal['pending', 'in_progress', 'completed', 'cancelled']
@@ -50,13 +50,16 @@ def create_app(repository=None):
             {'status': 'ready', 'service': 'nexusinsight', 'version': '0.1.0'},
             headers={'Cache-Control': 'no-store'})
 
-    @app.post('/v1/events')
+    @app.post('/v1/events', responses={409: {'description': 'Event identifier reused with different content; batch rolled back'}})
     def ingest(events: List[Event], org: UUID = Depends(require('write'))):
         if len(events) > 1000:
             raise HTTPException(422, 'Batch limit: 1000 events')
         if any(e.organization_id != org for e in events):
             raise HTTPException(403, 'Cross-organization event rejected')
-        return repo.ingest(events)
+        try:
+            return repo.ingest(events)
+        except EventIdentityConflict:
+            raise HTTPException(409, 'Event identifier already used with different content') from None
 
     @app.get('/v1/operations')
     def operations(sector: Optional[Sector] = None, status: Optional[Status] = None,
