@@ -7,6 +7,7 @@ const uuidSchema=z.string().uuid().transform(value=>value.toLowerCase());
 export const operationSchema=z.object({id:uuidSchema,organization_id:uuidSchema,title:z.string().trim().min(3).max(120),sector:z.enum(['logistics','retail','services']),status:z.enum(['pending','in_progress','completed','cancelled']),amount_cents:z.number().int().min(0).max(1000000000),revision:z.number().int().positive(),created_at:z.string().datetime({offset:true}),updated_at:z.string().datetime({offset:true})}).strict();
 export const eventSchema=z.object({event_id:uuidSchema,type:z.literal('operation.upserted.v1'),schema_version:z.literal(1),source:z.literal('nexuscore'),organization_id:uuidSchema,occurred_at:z.string().datetime({offset:true}),data:operationSchema}).strict().refine(e=>e.organization_id===e.data.organization_id,{message:'La organización del evento no coincide'});
 export const batchSchema=z.array(eventSchema).max(1000);
+export function utcMonth(timestamp){return new Date(timestamp).toISOString().slice(0,7);}
 export function mergeEvents(current,raw){
  const events=batchSchema.parse(raw);
  const map=new Map();

@@ -1,7 +1,7 @@
 import React,{useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import fixtures from './fixtures.json';
-import {sectors,statuses,transitions,metrics,changeStatus,mergeEvents,snapshotEvents,operationSchema,download,csv,ORGANIZATION_ID} from './model';
+import {sectors,statuses,transitions,metrics,changeStatus,mergeEvents,snapshotEvents,operationSchema,download,csv,ORGANIZATION_ID,utcMonth} from './model';
 import './style.css';
 const ANALYTICS=true;
 const NAME=ANALYTICS?'NexusInsight':'NexusCore';
@@ -14,8 +14,8 @@ function App(){
  const [rows,setRows]=useState(()=>{try {const stored=localStorage.getItem(REPO);return stored?JSON.parse(stored).map(r=>operationSchema.parse(r)):fixtures;}catch{return fixtures;}});
  const [view,setView]=useState('overview');const [sector,setSector]=useState('all');const [status,setStatus]=useState('all');const [query,setQuery]=useState('');
  const [period,setPeriod]=useState('all');const [notice,setNotice]=useState('');const [modal,setModal]=useState(false);
- const visible=rows.filter(r=>(sector==='all'||r.sector===sector)&&(status==='all'||r.status===status)&&r.title.toLowerCase().includes(query.toLowerCase())&&(period==='all'||r.created_at.slice(0,7)===period));
- const m=metrics(visible);const months=[...new Set(rows.map(r=>r.created_at.slice(0,7)))].sort().reverse();
+ const visible=rows.filter(r=>(sector==='all'||r.sector===sector)&&(status==='all'||r.status===status)&&r.title.toLowerCase().includes(query.toLowerCase())&&(period==='all'||utcMonth(r.created_at)===period));
+ const m=metrics(visible);const months=[...new Set(rows.map(r=>utcMonth(r.created_at)))].sort().reverse();
  function save(next,message){try{localStorage.setItem(REPO,JSON.stringify(next));setRows(next);setNotice(message);}catch{setNotice('El navegador no permite guardar. Revisa el almacenamiento local.');}}
  function reset(){save(fixtures,'Datos ficticios restaurados.');}
  async function importFile(e){const f=e.target.files?.[0];if(!f)return;try{if(f.size>2*1024*1024)throw Error('El límite es 2 MB');const raw=JSON.parse(await f.text());if(!Array.isArray(raw))throw Error('Se espera una lista de eventos');if(raw.some(x=>x.organization_id!==ORGANIZATION_ID))throw Error('La demo solo admite la organización ficticia');const next=mergeEvents(rows,raw);save(next,'Lote validado e incorporado. Las revisiones repetidas no se duplican.');}catch(err){setNotice('No se importó el archivo: '+(err.message.length<160?err.message:'Contrato de eventos inválido. Revisa el ejemplo del repositorio.'));}finally{e.target.value='';}}

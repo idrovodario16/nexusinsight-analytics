@@ -18,6 +18,8 @@ La propuesta de [ensayo de copia y restauración](docs/backup-restore.md) verifi
 4. Reimporta el mismo archivo: las operaciones no se duplican. Una revisión antigua no sobrescribe una nueva.
 5. Exporta el conjunto filtrado a CSV y restaura la muestra cuando quieras.
 
+El filtro de mes usa la fecha de creación en **UTC**, igual que la fecha mostrada en la tabla. Por ejemplo, `2026-12-01T00:30:00+02:00` pertenece a noviembre de 2026 en UTC. El texto original se conserva al importar y exportar; no se convierte el almacenamiento a otra zona horaria.
+
 La barra lateral incluye el enlace al otro producto y una vista que explica la integración. La muestra usa **Atlas Demo Group**, una organización inventada; no procede de clientes ni sistemas reales.
 
 ## Demo web frente a backend
