@@ -23,6 +23,7 @@ Revisión: 2026-11-30. Las fases 1/2 están incorporadas en main ([PR #1](https:
 | Prioridad | Historia | Estado observado | Terminado cuando… |
 | --- | --- | --- | --- |
 | P0 | Desbordamiento numérico de ingestión | Corrección propuesta el 2026-12-10; rango de almacenamiento limitado | SQLSTATE 22003 en POST events devuelve 422 genérico/no-store con rollback de todo el lote; máximo actual, revisiones atrasadas, aislamiento y solicitud posterior válida probados con PostgreSQL restringido; otros fallos no se reclasifican; CI aprobada e incorporación revisada. Ampliar el rango requiere otra entrega. [Criterios](event-storage-limits.md) |
+| P0 | Meses coherentes con fechas UTC en la demo | Corrección propuesta el 2026-12-15 | Selector y filtro usan el mes UTC de creación, igual que la tabla; límites de mes/año, offsets positivos/negativos, instantes equivalentes, indicadores y conservación del texto en JSON/CSV probados; pruebas, build y CI aprobados e incorporación revisada. No incorpora zona configurable por empresa ni filtros temporales en la API |
 | P0 | Rango de paginación API | Corrección propuesta en esta rama | Offset mayor que 9223372036854775807 devuelve 422 sin consultar; 0/1/máximo y límites previos mantienen compatibilidad; OpenAPI coincide, lectura del máximo con PostgreSQL restringido y CI aprobados; incorporación revisada |
 | P0 | Tipo de versión de eventos | Incorporado en Insight PR #7; CI aprobada | Booleanos, texto, null y otras versiones devuelven 422 sin llamar a la ingesta del lote; los números 1 y 1.0 siguen aceptados; regresiones HTTP, CI aprobada e incorporación revisada |
 | P1 | Disponibilidad de PostgreSQL | Incorporado en Insight PR #6; CI aprobada | Pruebas verifican 200/503, ausencia de detalles sensibles, no-cache, recuperación y liberación de conexiones; CI comprueba SELECT 1 con rol restringido |
@@ -43,6 +44,7 @@ Revisión: 2026-11-30. Las fases 1/2 están incorporadas en main ([PR #1](https:
 | P1 | Importación CSV analítica | Pendiente | Mapeo de columnas, validación y reporte de errores probados |
 | P2 | Análisis temporal y anomalías | Pendiente | Métricas explicables verificadas contra datasets conocidos |
 | P2 | Extracción de microservicios | Pendiente de necesidad demostrada | Decisión soportada por carga o autonomía de equipos |
+| P0 | Identidad de reintentos API | Corrección propuesta el 2026-12-09 | Identidad reutilizada con otro contenido devuelve 409 y revierte todo el lote; equivalencias normalizadas, revisión mayor, eventos atrasados, concurrencia y separación por empresa probadas con PostgreSQL restringido; CI aprobada e incorporación revisada. [Criterios](event-identity.md) |
 | P0 | Caché de integración por empresa | Corrección propuesta el 2026-12-07 | Éxitos y errores controlados v1 incluyen no-store; lecturas sucesivas, denegaciones, validación y rutas inexistentes probadas; health/ready conservan su política; CI aprobada e incorporación revisada. [Alcance](api-cache-policy.md) |
 
 El sistema no está completo: siguen pendientes requisitos funcionales y validaciones de seguridad, recuperación, carga y accesibilidad integral.
