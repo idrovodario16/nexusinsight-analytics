@@ -25,4 +25,4 @@ export function changeStatus(row,status){if(!(transitions[row.status]||[]).inclu
 export function download(name,content,type='application/json'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 export function csv(rows){const fields=['id','title','sector','status','amount_cents','revision','created_at'];return [fields.join(','),...rows.map(r=>fields.map(k=>'"'+safeCell(r[k]).replaceAll('"','""')+'"').join(','))].join('\r\n');}
 
-function safeCell(value){const text=String(value);return /^[=+@\t\r-]/.test(text)?"'"+text:text;}
+function safeCell(value){const text=String(value);return /^[=+@\t\r\n＝＋－＠-]/u.test(text)?"'"+text:text;}
