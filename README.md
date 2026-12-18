@@ -22,6 +22,8 @@ La propuesta de [ensayo de copia y restauración](docs/backup-restore.md) verifi
 4. Reimporta el mismo archivo: las operaciones no se duplican. Una revisión antigua no sobrescribe una nueva.
 5. Exporta el conjunto filtrado a CSV y restaura la muestra cuando quieras.
 
+La exportación CSV añade un apóstrofo a celdas que comienzan con `=`, `+`, `-`, `@`, tabulación, CR, LF o sus variantes de ancho completo `＝`, `＋`, `－`, `＠`. Mantiene comillas escapadas y no cambia los datos originales ni el JSON. Es una protección de exportación con [límites según la aplicación de hojas de cálculo](docs/csv-export.md), no una garantía para cualquier programa o posterior guardado del archivo.
+
 El filtro de mes usa la fecha de creación en **UTC**, igual que la fecha mostrada en la tabla. Por ejemplo, `2026-12-01T00:30:00+02:00` pertenece a noviembre de 2026 en UTC. El texto original se conserva al importar y exportar; no se convierte el almacenamiento a otra zona horaria.
 
 La barra lateral incluye el enlace al otro producto y una vista que explica la integración. La muestra usa **Atlas Demo Group**, una organización inventada; no procede de clientes ni sistemas reales.
