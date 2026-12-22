@@ -128,6 +128,8 @@ Ambos incluyen `contracts/`, `examples/`, `docs/`, Dockerfiles y CI. Se empieza 
 
 ## Indicadores y reglas
 
+La API acepta números JSON de valor entero aunque se escriban con parte decimal nula o exponente: `amount_cents: 1000.0` equivale a `1000`, y `revision: 2e0` a `2`. Se normalizan a enteros; booleanos, texto numérico y fracciones siguen rechazándose. No cambian los límites de monto ni almacenamiento de revisiones. [Alcance y validación](docs/integer-notation.md).
+
 - Sectores: logística (`logistics`), comercio (`retail`) y servicios (`services`). Son configuraciones de ejemplo del mismo modelo operativo.
 - Monto: entero en centavos USD, entre 0 y 1.000.000.000 centavos; no se mezclan monedas.
 - Valor completado: suma de montos con estado `completed`. **No equivale a ingresos contables, beneficio ni facturación.**
