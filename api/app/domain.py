@@ -16,6 +16,17 @@ def require_timestamp_text(value):
 
 Timestamp = Annotated[datetime, BeforeValidator(require_timestamp_text)]
 
+
+def require_integer_number(value):
+    # JSON Schema integer includes 1.0, but never booleans or numeric strings.
+    # Pydantic still rejects fractional numbers and applies the field bounds.
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError('Integer must be a JSON number')
+    return value
+
+
+JsonInteger = Annotated[int, BeforeValidator(require_integer_number)]
+
 class Operation(BaseModel):
     model_config = ConfigDict(extra='forbid')
     id: UUID
@@ -23,8 +34,8 @@ class Operation(BaseModel):
     title: str = Field(min_length=3, max_length=120)
     sector: Literal['logistics', 'retail', 'services']
     status: Literal['pending', 'in_progress', 'completed', 'cancelled']
-    amount_cents: int = Field(strict=True, ge=0, le=1000000000)
-    revision: int = Field(strict=True, ge=1)
+    amount_cents: JsonInteger = Field(ge=0, le=1000000000)
+    revision: JsonInteger = Field(ge=1)
     created_at: Timestamp
     updated_at: Timestamp
 
